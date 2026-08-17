@@ -1,0 +1,13 @@
+{
+  "items": [
+    { "id": "beam_to_beam.shear_plate", "category": "\u6881\u6881\u8282\u70b9", "displayName": "\u4e00\u4f53\u53d8\u622a\u9762\u677f\u94f0\u63a5", "connectionType": "\u94f0\u63a5", "status": "\u5df2\u5b9e\u73b0", "note": "Current platform validation template; editable Tekla PluginBase component." },
+    { "id": "beam_to_beam.double_angle", "category": "\u6881\u6881\u8282\u70b9", "displayName": "\u53cc\u89d2\u94a2\u8fde\u63a5", "connectionType": "\u94f0\u63a5", "status": "\u89c4\u5212\u4e2d", "note": "Requires angle-section catalog and separate bolt/weld rules." },
+    { "id": "beam_to_beam.fin_plate", "category": "\u6881\u6881\u8282\u70b9", "displayName": "\u526a\u529b\u677f\u8fde\u63a5", "connectionType": "\u94f0\u63a5", "status": "\u89c4\u5212\u4e2d", "note": "Shares bolt and secondary-end references with the current template." },
+    { "id": "beam_to_beam.end_plate", "category": "\u6881\u6881\u8282\u70b9", "displayName": "\u7aef\u677f\u8fde\u63a5", "connectionType": "\u521a\u63a5", "status": "\u89c4\u5212\u4e2d", "note": "Requires flange force path, end plate and bolt tension rules." },
+    { "id": "beam_to_beam.top_flange", "category": "\u6881\u6881\u8282\u70b9", "displayName": "\u9876\u7ffc\u7f18\u677f\u8fde\u63a5", "connectionType": "\u521a\u63a5", "status": "\u89c4\u5212\u4e2d", "note": "Requires upper flange plate geometry and weld rules." },
+    { "id": "beam_to_column.shear_plate", "category": "\u6881\u67f1\u8282\u70b9", "displayName": "\u6881\u67f1\u526a\u529b\u677f\u8fde\u63a5", "connectionType": "\u94f0\u63a5", "status": "\u89c4\u5212\u4e2d", "note": "Requires column flange/web face references." },
+    { "id": "beam_to_column.end_plate", "category": "\u6881\u67f1\u8282\u70b9", "displayName": "\u6881\u67f1\u7aef\u677f\u8fde\u63a5", "connectionType": "\u521a\u63a5", "status": "\u89c4\u5212\u4e2d", "note": "Requires column panel zone and bolt tension rules." },
+    { "id": "column_base.base_plate", "category": "\u67f1\u811a\u8282\u70b9", "displayName": "\u67f1\u811a\u5e95\u677f\u8fde\u63a5", "connectionType": "\u67f1\u811a", "status": "\u89c4\u5212\u4e2d", "note": "Requires foundation, anchor bolt, grout, and base plate references." },
+    { "id": "brace_to_frame.gusset", "category": "\u652f\u6491\u8282\u70b9", "displayName": "\u652f\u6491\u8282\u70b9\u677f\u8fde\u63a5", "connectionType": "\u652f\u6491", "status": "\u89c4\u5212\u4e2d", "note": "Requires brace-axis, gusset, and clearance rules." }
+  ]
+}

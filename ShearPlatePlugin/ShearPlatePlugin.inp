@@ -1,0 +1,16 @@
+page("Tekla Structures", "")
+{
+  plugin(1, ShearPlatePlugin)
+  {
+    tab_page("参数", "一体连接板", 1)
+    {
+      parameter("节点板厚", "plate_thickness", distance, number, 5)
+      parameter("安装间隙", "erection_gap", distance, number, 6)
+      parameter("渐变长度", "taper_length", distance, number, 7)
+      parameter("螺栓直径", "bolt_size", distance, number, 8)
+      parameter("螺栓列数", "bolt_columns", integer, number, 9)
+      parameter("螺栓行数", "bolt_rows", integer, number, 10)
+      parameter("焊缝尺寸", "weld_size", distance, number, 11)
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "enumerations": [
+    { "id": "bolt.diameter", "displayName": "\u87ba\u6813\u76f4\u5f84", "appliesTo": "Bolt", "status": "\u5df2\u6536\u96c6\uff0c\u5f85\u89c4\u5219\u7ed1\u5b9a", "values": ["12", "16", "20", "22", "24", "27", "30", "36"] },
+    { "id": "bolt.standard", "displayName": "\u87ba\u6813\u6807\u51c6", "appliesTo": "Bolt", "status": "\u5df2\u6536\u96c6\uff0c\u5f85\u9879\u76ee\u6807\u51c6\u786e\u8ba4", "values": ["A", "B", "C", "HS4.6", "HS8.8", "HS10.9", "STUD", "TS8.8", "TS10.9"] },
+    { "id": "bolt.type", "displayName": "\u87ba\u6813\u7c7b\u578b", "appliesTo": "Bolt", "status": "\u5f85\u786e\u8ba4", "values": ["Assembly", "Site", "Shop", "Stud"] },
+    { "id": "bolt.hole_type", "displayName": "\u5b54\u578b", "appliesTo": "Bolt group", "status": "\u5f85\u786e\u8ba4", "values": ["Standard", "Oversized", "Slotted", "Tapped"] },
+    { "id": "bolt.assembly_parts", "displayName": "\u87ba\u6bcd\u3001\u57ab\u7247\u4e0e\u526a\u5207\u9762", "appliesTo": "Bolt group", "status": "\u5f85\u5efa\u6a21\u63a5\u5165", "values": ["Nut", "Washer", "ThreadInMaterial", "ShearPlane", "CutLength"] },
+    { "id": "plate.material", "displayName": "\u94a2\u677f\u6750\u6599", "appliesTo": "Plate", "status": "\u5df2\u6536\u96c6\uff0c\u5f85\u9879\u76ee\u6750\u6599\u5e93\u6821\u9a8c", "values": ["Q235", "Q235A", "Q235B", "Q345", "Q345B", "Q355", "Q390", "Q420", "Q460"] },
+    { "id": "part.class", "displayName": "\u6784\u4ef6\u7b49\u7ea7", "appliesTo": "Beam, plate, bolt", "status": "\u5df2\u6536\u96c6", "values": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "99"] },
+    { "id": "part.position_plane", "displayName": "\u5728\u5e73\u9762\u4e0a", "appliesTo": "Part", "status": "\u5f85\u89c4\u5219\u7ed1\u5b9a", "values": ["Left", "Middle", "Right"] },
+    { "id": "part.position_depth", "displayName": "\u5728\u6df1\u5ea6", "appliesTo": "Part", "status": "\u5f85\u89c4\u5219\u7ed1\u5b9a", "values": ["Behind", "Middle", "Front"] },
+    { "id": "beam.profile_family", "displayName": "\u6881\u622a\u9762\u65cf", "appliesTo": "Beam", "status": "\u5f85\u8bfb\u53d6\u7b56\u7565", "values": ["H", "I", "W", "U", "L", "RHS", "CHS", "Built-up"] }
+  ]
+}

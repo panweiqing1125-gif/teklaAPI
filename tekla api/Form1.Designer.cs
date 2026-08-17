@@ -28,27 +28,16 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.btnPickBeams = new System.Windows.Forms.Button();
             this.btnCreateParamConnection = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
-            // btnPickBeams
-            // 
-            this.btnPickBeams.Location = new System.Drawing.Point(30, 31);
-            this.btnPickBeams.Name = "btnPickBeams";
-            this.btnPickBeams.Size = new System.Drawing.Size(75, 23);
-            this.btnPickBeams.TabIndex = 1;
-            this.btnPickBeams.Text = "拾取两根梁";
-            this.btnPickBeams.UseVisualStyleBackColor = true;
-            this.btnPickBeams.Click += new System.EventHandler(this.btnPickBeams_Click);
-            // 
             // btnCreateParamConnection
             // 
-            this.btnCreateParamConnection.Location = new System.Drawing.Point(266, 31);
+            this.btnCreateParamConnection.Location = new System.Drawing.Point(30, 31);
             this.btnCreateParamConnection.Name = "btnCreateParamConnection";
-            this.btnCreateParamConnection.Size = new System.Drawing.Size(156, 23);
-            this.btnCreateParamConnection.TabIndex = 7;
-            this.btnCreateParamConnection.Text = "梁梁铰接节点";
+            this.btnCreateParamConnection.Size = new System.Drawing.Size(156, 32);
+            this.btnCreateParamConnection.TabIndex = 1;
+            this.btnCreateParamConnection.Text = "拾取梁并生成节点";
             this.btnCreateParamConnection.UseVisualStyleBackColor = true;
             this.btnCreateParamConnection.Click += new System.EventHandler(this.btnCreateParamConnection_Click);
             // 
@@ -58,15 +47,13 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.btnCreateParamConnection);
-            this.Controls.Add(this.btnPickBeams);
             this.Name = "Form1";
-            this.Text = "Form1";
+            this.Text = "梁梁节点 V0";
             this.ResumeLayout(false);
 
         }
 
         #endregion
-        private System.Windows.Forms.Button btnPickBeams;
         private System.Windows.Forms.Button btnCreateParamConnection;
     }
 }

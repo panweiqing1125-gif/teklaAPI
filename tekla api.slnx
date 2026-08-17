@@ -6,4 +6,10 @@
   <Project Path="tekla api/tekla api.csproj" Id="97154e03-e32e-48cb-a8e8-0164c6747b1f">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
+  <Project Path="ShearPlateCore/ShearPlateCore.csproj" Id="c9a28e40-048d-4a10-ab6c-94cbe849b153">
+    <Platform Solution="*|x64" Project="Any CPU" />
+  </Project>
+  <Project Path="ShearPlatePlugin/ShearPlatePlugin.csproj" Id="aeb7a695-dc54-40f1-9f0a-85b9d6e4b8d9">
+    <Platform Solution="*|x64" Project="Any CPU" />
+  </Project>
 </Solution>

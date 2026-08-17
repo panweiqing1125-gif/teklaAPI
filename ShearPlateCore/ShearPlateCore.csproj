@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{C9A28E40-048D-4A10-AB6C-94CBE849B153}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>tekla_api</RootNamespace>
+    <AssemblyName>ShearPlateCore</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="Tekla.Structures, Version=2026.0.0.0, Culture=neutral, PublicKeyToken=2f04dbe497b71114, processorArchitecture=AMD64">
+      <HintPath>..\packages\Tekla.Structures.2026.0.3\lib\net48\Tekla.Structures.dll</HintPath>
+    </Reference>
+    <Reference Include="Tekla.Structures.Model, Version=2026.0.0.0, Culture=neutral, PublicKeyToken=2f04dbe497b71114, processorArchitecture=AMD64">
+      <HintPath>..\packages\Tekla.Structures.Model.2026.0.3\lib\netstandard2.0\Tekla.Structures.Model.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\tekla api\BeamData.cs"><Link>BeamData.cs</Link></Compile>
+    <Compile Include="..\tekla api\BoltXLayoutSolution.cs"><Link>BoltXLayoutSolution.cs</Link></Compile>
+    <Compile Include="..\tekla api\BoltZLayoutSolution.cs"><Link>BoltZLayoutSolution.cs</Link></Compile>
+    <Compile Include="..\tekla api\ConnectionFrame.cs"><Link>ConnectionFrame.cs</Link></Compile>
+    <Compile Include="..\tekla api\ConnectionGeometry.cs"><Link>ConnectionGeometry.cs</Link></Compile>
+    <Compile Include="..\tekla api\ConnectionSemanticReferences.cs"><Link>ConnectionSemanticReferences.cs</Link></Compile>
+    <Compile Include="..\tekla api\ShearPlateConnectionBuilder.cs"><Link>ShearPlateConnectionBuilder.cs</Link></Compile>
+    <Compile Include="..\tekla api\ShearPlateParams.cs"><Link>ShearPlateParams.cs</Link></Compile>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

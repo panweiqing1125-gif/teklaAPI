@@ -1,0 +1,43 @@
+{
+  "id": "shear_plate",
+  "displayName": "\u6881\u6881\u94f0\u63a5\u8282\u70b9",
+  "version": "1.12",
+  "teklaPluginName": "ShearPlatePlugin",
+  "rulePacks": ["common.geometry_references", "beam_to_beam.shear_plate"],
+  "semanticReferences": [
+    { "id": "mainBeam.webCenterPlane", "displayName": "\u4e3b\u6881\u8179\u677f\u4e2d\u5fc3\u5e73\u9762", "referenceType": "plane", "source": "ConnectionFrame + main beam coordinate system", "status": "\u5df2\u63a5\u5165\u6838\u5fc3\u7b97\u6cd5", "reviewNote": "Used by left and right stiffener boundaries." },
+    { "id": "mainBeam.outerFaceTowardSecondary", "displayName": "\u4e3b\u6881\u671d\u5411\u6b21\u6881\u7684\u5916\u8868\u9762", "referenceType": "plane", "source": "Main beam width and node local X", "status": "\u5df2\u63a5\u5165\u6838\u5fc3\u7b97\u6cd5", "reviewNote": "Used by secondary-beam fitting and right integrated plate." },
+    { "id": "mainBeam.topFlange.innerFace", "displayName": "\u4e3b\u6881\u4e0a\u7ffc\u7f18\u5185\u4fa7\u9762", "referenceType": "plane", "source": "Main beam height and flange thickness", "status": "\u5df2\u63a5\u5165\u6838\u5fc3\u7b97\u6cd5", "reviewNote": "Constrains both full-height stiffener top edges." },
+    { "id": "secondaryBeam.webCenterPlane", "displayName": "\u6b21\u6881\u8179\u677f\u4e2d\u5fc3\u5e73\u9762", "referenceType": "plane", "source": "Secondary beam coordinate system", "status": "\u5df2\u63a5\u5165\u6838\u5fc3\u7b97\u6cd5", "reviewNote": "Used by plate thickness direction and bolt axis." },
+    { "id": "secondaryBeam.nearEndFace", "displayName": "\u6b21\u6881\u8fd1\u7aef\u9762", "referenceType": "plane", "source": "Nearest endpoint to main beam", "status": "\u5df2\u63a5\u5165\u6838\u5fc3\u7b97\u6cd5", "reviewNote": "Used by fitting and erection-gap calculation." }
+  ],
+  "constructionBindings": [
+    { "id": "add.left_stiffener", "displayName": "\u6dfb\u52a0\u5de6\u4fa7\u52a0\u52b2\u808b", "action": "addContourPlate", "output": "leftStiffener", "inputs": ["mainBeam"], "references": ["mainBeam.webCenterPlane", "mainBeam.topFlange.innerFace"], "ruleIds": ["BB-PLATE-001", "BB-GEO-001", "BB-CHAMFER-001"], "status": "\u5df2\u63a5\u5165\u5f53\u524d\u7b97\u6cd5" },
+    { "id": "add.right_integrated_plate", "displayName": "\u6dfb\u52a0\u53f3\u4fa7\u52a0\u52b2\u808b\u4e0e\u8fde\u63a5\u677f", "action": "addContourPlate", "output": "rightIntegratedPlate", "inputs": ["mainBeam", "secondaryBeam"], "references": ["mainBeam.webCenterPlane", "mainBeam.outerFaceTowardSecondary", "mainBeam.topFlange.innerFace", "secondaryBeam.webCenterPlane"], "ruleIds": ["BB-PLATE-001", "BB-GEO-001", "BB-CHAMFER-001"], "status": "\u5df2\u63a5\u5165\u5f53\u524d\u7b97\u6cd5" },
+    { "id": "cut.secondary_end", "displayName": "\u5207\u5272\u6b21\u6881\u8fd1\u7aef", "action": "addFitting", "output": "secondaryEndFitting", "inputs": ["secondaryBeam"], "references": ["mainBeam.outerFaceTowardSecondary", "secondaryBeam.nearEndFace"], "ruleIds": ["BB-CUT-001"], "status": "\u5df2\u63a5\u5165\u5f53\u524d\u7b97\u6cd5" },
+    { "id": "bolt.plate_to_secondary", "displayName": "\u6dfb\u52a0\u53f3\u4fa7\u4e00\u4f53\u677f\u4e0e\u6b21\u6881\u87ba\u6813", "action": "addBoltArray", "output": "connectionBolts", "inputs": ["rightIntegratedPlate", "secondaryBeam"], "references": ["secondaryBeam.webCenterPlane", "secondaryBeam.nearEndFace"], "ruleIds": ["BB-BOLT-001", "BB-GEO-001"], "status": "\u5df2\u63a5\u5165\u5f53\u524d\u7b97\u6cd5" },
+    { "id": "weld.left_to_main", "displayName": "\u710a\u63a5\u5de6\u4fa7\u52a0\u52b2\u808b\u4e0e\u4e3b\u6881", "action": "addWeld", "output": "leftStiffenerWeld", "inputs": ["mainBeam", "leftStiffener"], "references": ["mainBeam.webCenterPlane", "mainBeam.topFlange.innerFace"], "ruleIds": ["BB-WELD-001"], "status": "\u5df2\u63a5\u5165\u5f53\u524d\u7b97\u6cd5" },
+    { "id": "weld.right_to_main", "displayName": "\u710a\u63a5\u53f3\u4fa7\u4e00\u4f53\u677f\u4e0e\u4e3b\u6881", "action": "addWeld", "output": "rightIntegratedPlateWeld", "inputs": ["mainBeam", "rightIntegratedPlate"], "references": ["mainBeam.webCenterPlane", "mainBeam.outerFaceTowardSecondary"], "ruleIds": ["BB-WELD-001"], "status": "\u5df2\u63a5\u5165\u5f53\u524d\u7b97\u6cd5" }
+  ],
+  "inputs": [
+    { "id": "main_beam", "displayName": "\u4e3b\u6881", "objectType": "Beam", "role": "Main member and local coordinate reference" },
+    { "id": "secondary_beam", "displayName": "\u6b21\u6881", "objectType": "Beam", "role": "Cut member and plate connection target" }
+  ],
+  "parameters": [
+    { "id": "plate_thickness", "displayName": "\u8282\u70b9\u677f\u539a", "teklaAttribute": "plate_thickness", "group": "Geometry", "valueType": "number", "unit": "mm", "defaultValue": 10.0, "minimum": 1.0, "maximum": 100.0, "increment": 1.0, "decimalPlaces": 1 },
+    { "id": "erection_gap", "displayName": "\u5b89\u88c5\u95f4\u9699", "teklaAttribute": "erection_gap", "group": "Geometry", "valueType": "number", "unit": "mm", "defaultValue": 15.0, "minimum": 0.0, "maximum": 500.0, "increment": 1.0, "decimalPlaces": 1 },
+    { "id": "taper_length", "displayName": "\u6e10\u53d8\u957f\u5ea6", "teklaAttribute": "taper_length", "group": "Geometry", "valueType": "number", "unit": "mm", "defaultValue": 100.0, "minimum": 1.0, "maximum": 1000.0, "increment": 1.0, "decimalPlaces": 1 },
+    { "id": "bolt_size", "displayName": "\u87ba\u6813\u76f4\u5f84", "teklaAttribute": "bolt_size", "group": "Bolt", "valueType": "number", "unit": "mm", "defaultValue": 20.0, "minimum": 8.0, "maximum": 64.0, "increment": 1.0, "decimalPlaces": 1 },
+    { "id": "bolt_columns", "displayName": "\u87ba\u6813\u5217\u6570", "teklaAttribute": "bolt_columns", "group": "Bolt", "valueType": "integer", "unit": "Column", "defaultValue": 2, "minimum": 1, "maximum": 8, "increment": 1, "decimalPlaces": 0 },
+    { "id": "bolt_rows", "displayName": "\u87ba\u6813\u884c\u6570", "teklaAttribute": "bolt_rows", "group": "Bolt", "valueType": "integer", "unit": "Row", "defaultValue": 3, "minimum": 1, "maximum": 12, "increment": 1, "decimalPlaces": 0 },
+    { "id": "weld_size", "displayName": "\u710a\u7f1d\u5c3a\u5bf8", "teklaAttribute": "weld_size", "group": "Weld", "valueType": "number", "unit": "mm", "defaultValue": 6.0, "minimum": 1.0, "maximum": 30.0, "increment": 1.0, "decimalPlaces": 1 }
+  ],
+  "buildingBlocks": [
+    { "id": "node_frame", "displayName": "\u8282\u70b9\u5c40\u90e8\u5750\u6807\u7cfb", "implemented": true },
+    { "id": "secondary_beam_fitting", "displayName": "\u6b21\u6881\u7aef\u90e8\u5207\u5272", "implemented": true },
+    { "id": "left_stiffener", "displayName": "\u5de6\u4fa7\u72ec\u7acb\u52a0\u52b2\u808b", "implemented": true },
+    { "id": "right_integrated_plate", "displayName": "\u53f3\u4fa7\u52a0\u52b2\u808b\u4e0e\u53d8\u622a\u9762\u8fde\u63a5\u677f", "implemented": true },
+    { "id": "bolt_array", "displayName": "\u87ba\u6813\u7ec4", "implemented": true },
+    { "id": "weld", "displayName": "\u8282\u70b9\u710a\u7f1d", "implemented": true }
+  ]
+}

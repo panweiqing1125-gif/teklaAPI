@@ -1,0 +1,12 @@
+{
+  "id": "common.geometry_references",
+  "displayName": "\u901a\u7528\u89c4\u5219\u5305",
+  "scope": "All parametric nodes",
+  "rules": [
+    { "id": "CORE-WP-001", "displayName": "\u5168\u5c40\u5de5\u4f5c\u5e73\u9762", "rule": "Switch to the global model work plane before geometric calculation and restore the original plane afterwards.", "source": "Tekla 2026 TransformationPlane; V1.5 test", "status": "\u5df2\u9a8c\u8bc1", "reviewNote": "Must be reused by every new node." },
+    { "id": "CORE-INPUT-001", "displayName": "\u8f93\u5165\u5bf9\u8c61\u6821\u9a8c", "rule": "Input objects must match the template, must be valid, and must not refer to the same member.", "source": "Current core validation", "status": "\u5df2\u9a8c\u8bc1", "reviewNote": "Other node classes require their own quantity and type constraints." },
+    { "id": "CORE-PLUGIN-001", "displayName": "\u7ec4\u4ef6\u751f\u547d\u5468\u671f", "rule": "The workbench inserts a PluginBase component; PluginBase.Run creates child objects and does not call CommitChanges.", "source": "Tekla PluginBase 2026; V1.4 test", "status": "\u5df2\u9a8c\u8bc1", "reviewNote": "The external program creates one component, not separate model objects." },
+    { "id": "CORE-TRACE-001", "displayName": "\u89c4\u5219\u53ef\u8ffd\u6eaf\u6027", "rule": "Each rule needs an identifier, source, verification status, and review note.", "source": "Platform convention", "status": "\u6301\u7eed\u6267\u884c", "reviewNote": "Unverified rules cannot become automatic modeling conditions." },
+    { "id": "CORE-SEM-001", "displayName": "\u5de5\u7a0b\u8bed\u4e49\u5f15\u7528\u53ef\u8ba1\u7b97", "rule": "A node may use an engineering semantic reference only when its local coordinate value is calculated and validated by the core library.", "source": "V1.10 ConnectionSemanticReferences", "status": "\u5df2\u9a8c\u8bc1", "reviewNote": "Template declarations alone are not executable; every reference must retain its calculation source." }
+  ]
+}
